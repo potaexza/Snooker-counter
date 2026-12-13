@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Snooker Counter</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main>
+    <header class="app-header">
+      <h1>Snooker Counter Program</h1>
+      <details class="settings-menu">
+        <summary aria-label="Settings"><span class="menu-icon" aria-hidden="true"></span></summary>
+        <div class="settings-options">
+          <details class="theme-picker">
+            <summary>Theme</summary>
+            <div class="theme-options" role="group" aria-label="Scoreboard themes">
+              <button type="button" class="pill" data-theme-choice="green" aria-pressed="false">Table Green</button>
+              <button type="button" class="pill" data-theme-choice="blue" aria-pressed="false">Midnight Blue</button>
+              <button type="button" class="pill" data-theme-choice="amber" aria-pressed="true">Warm Amber</button>
+            </div>
+          </details>
+          <button type="button" class="pill" id="keyboard-scoring" aria-label="Keyboard scoring" aria-pressed="false" title="1–7 to pot balls, Space to end the turn, Backspace to undo">Keys Off</button>
+          <button type="button" class="pill" id="reset">New Match</button>
+        </div>
+      </details>
+    </header>
+    <section class="scoreboard" aria-label="Frame scores">
+      <div class="player">
+        <div class="player-name">
+          <button type="button" data-player="0" aria-pressed="true"><span>Player 1</span></button>
+          <button type="button" data-rename="0" aria-label="Edit Player 1 name" title="Edit name">✎</button>
+        </div>
+        <div class="score">
+          <button type="button" data-adjust="-1" data-for="0" aria-label="Subtract one from Player 1" disabled></button>
+          <output id="score-0" aria-label="Player 1 score" aria-live="off"><span>00</span></output>
+          <button type="button" data-adjust="1" data-for="0" aria-label="Add one to Player 1"></button>
+        </div>
+        <p class="current-break" id="break-0" hidden></p>
+        <ol class="history" id="history-0" aria-label="Player 1 potted balls"></ol>
+      </div>
+      <output id="frame-count" aria-label="Frames won, Player 1 then Player 2">
+        <span class="frame-tile">0</span>
+        <span class="frame-separator">:</span>
+        <span class="frame-tile">0</span>
+      </output>
+      <button type="button" class="pill" id="end-turn">End Turn</button>
+      <div class="player">
+        <div class="player-name">
+          <button type="button" data-player="1" aria-pressed="false"><span>Player 2</span></button>
+          <button type="button" data-rename="1" aria-label="Edit Player 2 name" title="Edit name">✎</button>
+        </div>
+        <div class="score">
+          <button type="button" data-adjust="-1" data-for="1" aria-label="Subtract one from Player 2" disabled></button>
+          <output id="score-1" aria-label="Player 2 score" aria-live="off"><span>00</span></output>
+          <button type="button" data-adjust="1" data-for="1" aria-label="Add one to Player 2"></button>
+        </div>
+        <p class="current-break" id="break-1" hidden></p>
+        <ol class="history" id="history-1" aria-label="Player 2 potted balls"></ol>
+      </div>
+    </section>
+    <div class="controls">
+      <details class="foul-picker">
+        <summary>Foul</summary>
+        <div id="fouls" role="group" aria-label="Award foul points to the opponent">
+          <button type="button" class="pill" data-points="4" aria-label="Award 4 foul points to the opponent">+4</button>
+          <button type="button" class="pill" data-points="5" aria-label="Award 5 foul points to the opponent">+5</button>
+          <button type="button" class="pill" data-points="6" aria-label="Award 6 foul points to the opponent">+6</button>
+          <button type="button" class="pill" data-points="7" aria-label="Award 7 foul points to the opponent">+7</button>
+        </div>
+      </details>
+      <div id="pots" role="group" aria-label="Pot a ball">
+        <button type="button" class="ball" style="--ball:#d50000; --shade:#790000" data-points="1" aria-label="Red, 1 point" title="Red +1"></button>
+        <button type="button" class="ball" style="--ball:#ffca00; --shade:#ad7300" data-points="2" aria-label="Yellow, 2 points" title="Yellow +2"></button>
+        <button type="button" class="ball" style="--ball:#00852a; --shade:#004414" data-points="3" aria-label="Green, 3 points" title="Green +3"></button>
+        <button type="button" class="ball" style="--ball:#90410e; --shade:#4e2108" data-points="4" aria-label="Brown, 4 points" title="Brown +4"></button>
+        <button type="button" class="ball" style="--ball:#004ed3; --shade:#002678" data-points="5" aria-label="Blue, 5 points" title="Blue +5"></button>
+        <button type="button" class="ball" style="--ball:#ff478e; --shade:#b91e58" data-points="6" aria-label="Pink, 6 points" title="Pink +6"></button>
+        <button type="button" class="ball" style="--ball:#181818; --shade:#020202" data-points="7" aria-label="Black, 7 points" title="Black +7"></button>
+      </div>
+      <div class="actions">
+        <button type="button" class="pill" id="undo" data-empty>Undo</button>
+        <button type="button" class="pill" id="finish-frame">Finish Frame</button>
+      </div>
+    </div>
+    <p class="sr-only" id="status" role="status">Player 1 to score.</p>
+    <dialog class="rename-dialog" aria-labelledby="rename-title">
+      <form method="dialog">
+        <h2 id="rename-title">Edit player name</h2>
+        <label for="player-name-input">Name</label>
+        <input id="player-name-input" type="text" maxlength="30" autofocus required>
+        <button type="submit" class="pill" value="save">Save</button>
+        <button type="submit" class="pill" value="cancel" formnovalidate>Cancel</button>
+      </form>
+    </dialog>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
